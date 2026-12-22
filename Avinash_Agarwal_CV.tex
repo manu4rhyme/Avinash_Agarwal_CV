@@ -1,0 +1,650 @@
+\documentclass[a4paper,11pt]{article}
+
+% Package imports
+\usepackage{xcolor}
+\let\oldtextbf\textbf
+\renewcommand{\textbf}[1]{\oldtextbf{\textcolor{black!87}{#1}}}
+\usepackage{ragged2e}
+\usepackage[empty]{fullpage}
+\usepackage{tabularx}
+\usepackage{array} % for \newcolumntype and \arraybackslash
+\usepackage{titlesec}
+\usepackage{geometry}
+\geometry{
+    top=0.5in,
+    bottom=0.5in,
+    left=0.4in,
+    right=0.4in,
+}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{multicol}
+\usepackage{graphicx}
+\usepackage[T1]{fontenc}
+% Preserve Unicode punctuation with the document's T1 fonts under XeLaTeX.
+\usepackage{newunicodechar}
+\newunicodechar{—}{\textemdash}
+\newunicodechar{’}{\textquoteright}
+\usepackage{fontawesome6}
+
+% Color definitions
+\definecolor{darkblue}{RGB}{0,0,139}
+
+% Page layout
+\setlength{\multicolsep}{0pt} 
+\pagestyle{fancy}
+\fancyhf{} % clear all header and footer fields
+\fancyfoot{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\footskip}{5pt} % Addressing fancyhdr warning
+
+% Hyperlink setup (moved after fancyhdr to address warning)
+\usepackage[hidelinks]{hyperref}
+\hypersetup{
+    colorlinks=true,
+    linkcolor=darkblue,
+    filecolor=darkblue,
+    urlcolor=darkblue,
+}
+
+% Custom box settings
+\usepackage[most]{tcolorbox}
+\tcbset{
+    frame code={},
+    center title,
+    left=0pt,
+    right=0pt,
+    top=0pt,
+    bottom=0pt,
+    colback=gray!20,
+    colframe=white,
+    width=\dimexpr\textwidth\relax,
+    enlarge left by=-2mm,
+    boxsep=4pt,
+    arc=0pt,outer arc=0pt,
+}
+
+% URL style
+\urlstyle{same}
+
+% Text alignment
+\raggedright
+\setlength{\tabcolsep}{0in}
+
+% Section formatting
+\titleformat{\section}{
+  \vspace{-4pt}\scshape\raggedright\large
+}{}{0em}{}[\color{black}\titlerule \vspace{-7pt}]
+
+% Custom commands
+\newcommand{\resumeItem}[2]{
+  \item{
+    \textbf{#1}{\hspace{0.5mm}#2 \vspace{-0.5mm}}
+  }
+}
+
+\newcommand{\resumeSubheading}[4]{ \item[]
+    \begin{tabular*}{0.98\textwidth}[t]{l@{\extracolsep{\fill}}r}
+        \textbf{#1} & \footnotesize{#4} \\
+        \footnotesize{#3} &  \footnotesize{#2}\\
+    \end{tabular*}
+}
+
+\renewcommand{\labelitemi}{$\vcenter{\hbox{\tiny$\bullet$}}$}
+\renewcommand{\labelitemii}{$\vcenter{\hbox{\tiny$\circ$}}$}
+
+\newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=1ex, labelsep=1mm, rightmargin=1ex]}
+\newcommand{\resumeHeadingSkillStart}{\begin{itemize}[leftmargin=*,itemsep=1.7mm, rightmargin=2ex]}
+\newcommand{\resumeItemListStart}{\begin{itemize}[label=$\circ$,leftmargin=0.15in,rightmargin=0.15in,itemsep=1.5mm]}
+
+\newcommand{\resumeSubHeadingListEnd}{\end{itemize}\vspace{2mm}}
+\newcommand{\resumeHeadingSkillEnd}{\end{itemize}\vspace{-2mm}}
+\newcommand{\resumeItemListEnd}{\end{itemize}}
+\newcommand{\cvsection}[1]{%
+\vspace{2mm}
+\begin{tcolorbox}
+    \textbf{\large #1}
+\end{tcolorbox}
+    \vspace{-4mm}
+}
+
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}%
+\newcolumntype{R}{>{\raggedleft\arraybackslash}X}%
+\newcolumntype{C}{>{\centering\arraybackslash}X}%
+
+% Commands for icon sizing and positioning
+\newcommand{\socialicon}[1]{\raisebox{-0.05em}{\resizebox{!}{1em}{#1}}}
+\newcommand{\ieeeicon}[1]{\raisebox{-0.3em}{\resizebox{!}{1.3em}{#1}}}
+
+% Font options
+\newcommand{\headerfonti}{\fontfamily{phv}\selectfont} % Helvetica-like (similar to Arial/Calibri)
+\newcommand{\headerfontii}{\fontfamily{ptm}\selectfont} % Times-like (similar to Times New Roman)
+\newcommand{\headerfontiii}{\fontfamily{ppl}\selectfont} % Palatino (elegant serif)
+\newcommand{\headerfontiv}{\fontfamily{pbk}\selectfont} % Bookman (readable serif)
+\newcommand{\headerfontv}{\fontfamily{pag}\selectfont} % Avant Garde-like (similar to Trebuchet MS)
+\newcommand{\headerfontvi}{\fontfamily{cmss}\selectfont} % Computer Modern Sans Serif
+\newcommand{\headerfontvii}{\fontfamily{qhv}\selectfont} % Quasi-Helvetica (another Arial/Calibri alternative)
+\newcommand{\headerfontviii}{\fontfamily{qpl}\selectfont} % Quasi-Palatino (another elegant serif option)
+\newcommand{\headerfontix}{\fontfamily{qtm}\selectfont} % Quasi-Times (another Times New Roman alternative)
+\newcommand{\headerfontx}{\fontfamily{bch}\selectfont} % Charter (clean serif font)
+
+\begin{document}
+\headerfontiii
+
+% TODO: Improve overall grammar
+% Header
+\begin{center}
+    {\Huge \textbf{Avinash Agarwal}} \\[8pt]
+    \large
+    Civilization, AI, Healthspan, Space \\[8pt]
+    Distributed Systems and Artificial Intelligence \\[8pt]
+    \href{mailto:manu3rhyme@gmail.com}{\socialicon{\faEnvelope[regular]} manu3rhyme@gmail.com} \ $|$ \ 
+    \href{https://www.linkedin.com/in/avinash-agarwal95/}{\socialicon{\faLinkedin} avinash-agarwal95} \ $|$ \ 
+    \href{https://github.com/manu4rhyme}{\socialicon{\faGithub} manu4rhyme}
+\end{center}
+
+\fontfamily{phv}\selectfont
+
+\section{\Large{\textbf{Summary}}}
+\vspace{1mm}
+Seasoned Software Engineer with \textbf{8+ years of industry-leading experience at Meta and Microsoft}, passionate about tackling civilizational challenges, especially Healthspan and Space exploration! Proven track record of applying a research-driven approach to architecting highly available distributed systems processing billions of requests, leading cross-functional teams, and driving multi-million-dollar cost optimizations.
+
+\section{\Large{\textbf{Experience}}}
+\vspace{1mm}
+\resumeSubHeadingListStart
+\resumeSubheading
+      {\raisebox{-0.2em}{\Large{\includegraphics[height=1.0em]{MetaLogo.png}}} \large{Meta}}{Menlo Park, California, USA}
+      {Full-time (supervised by \href{https://www.linkedin.com/in/gary-g-liu/}{Gary G. Liu}, \href{https://www.linkedin.com/in/bill-hamilton-42b53325/}{Bill Hamilton}, \& \href{https://www.linkedin.com/in/yun-zhang-0568477b/}{Yun Zhang})}{August 2025 — September 2026}
+\resumeItemListStart
+    \item \textbf{Applied AI \& LLM Evaluations:} \href{https://www.nytimes.com/2026/05/18/technology/meta-reassigns-7000-employees-ai.html}{Drafted into the Applied AI organization} and created model-evaluation tasks for T-Bench and SWE-Bench to advance Meta's next-gen LLM codenamed Avocado (w/ \href{https://www.linkedin.com/in/alexandersylvester/}{Alex Sylvester}), partnering closely with Meta's Superintelligence Labs.
+    \item \textbf{AI for Healthspan:} Authored a project proposal within the Applied AI org to process vast amounts of genetic data; advancing milestones like Google's AlphaFold, the proposal leverages modern AI to establish novel health benchmarks and accelerate cures for aging, rare diseases, etc.
+    \item \textbf{Thought-Police:} Championed AI-assisted tooling to proactively triage misinformation and disinformation against well-established facts, across the massive volume of information generated across Meta's family of apps (w/ \href{https://www.linkedin.com/in/mark-z-618bba58/}{Mark Z.} \& \href{https://www.linkedin.com/in/alexandrwang/}{Alexandr Wang})
+    \item \textbf{Engineering Productivity:} Root-caused an issue around pull-request insights where reviewer delays were incorrectly and entirely attributed to authors; filed a high-priority bug to ensure accuracy and fairness in developer analytics for company-wide engineering productivity (w/ \href{https://www.linkedin.com/in/mark-z-618bba58/}{Mark Z.})
+    \item \textbf{AI Tooling \& Productivity:} Championed the adoption and company-wide rollout of browser-native AI tools, accelerating company-wide productivity for everyday workflows (w/ \href{https://www.linkedin.com/in/alexandrwang/}{Alexandr Wang})
+    \item \textbf{LLM Product Direction:} Championed consistent collaborative initiatives (w/ \href{https://www.linkedin.com/in/abhishek-y-bab661131/}{Abhishek Yadav}) to include specialized lightweight LLMs, pivoting away from legacy computationally intensive models.
+    \item \textbf{Biometric Authentication Methods:} Ramped up on existing biometric authentication modalities (including Face ID, Touch ID, Passkeys, etc.) and contributed to engineering design reviews for their inclusion in Meta's unified login workflows (w/ \href{https://www.linkedin.com/in/zach-yang-b0813a152/}{Zach Yang})
+    \item \textbf{Stability Lead}: Championed platform reliability operations for the unified authentication infrastructure, by actively triaging and resolving critical alerts, identifying and filing tasks for underlying propagation delays around alert resolution, SLI/SLO coverage gaps, etc. (w/ \href{https://www.linkedin.com/in/xinyi-zhang-305361112/}{Xinyi Zhang})
+    \item \textbf{Engineering Velocity \& Code Reviews:} Maintained an uninterrupted code review streak of eighty-three days, consistently unblocking cross-functional pull requests and upholding high review standards across core repositories.
+    \item \textbf{WhatsApp-based Authentication:} Authored a technical proposal to prioritize secure code-send channels while simultaneously projecting millions of dollars in cost-savings; fixed critical bugs around contact eligibility (w/ \href{https://www.linkedin.com/in/fengwan/}{Feng Wan}) and internal server semantics; triaged further improvements around status visibility, video-call discrepancies, security tiers, etc. % TODO: incl. Post Quantum readiness
+    \item \textbf{Meta.ai Platform Reliability:} Stabilized end-to-end test automation suites for Meta.ai login flows, significantly improving CI/CD reliability and preventing regressions from being merged into production; eliminated test flakiness by root-causing and resolving UI wait-time synchronization issues; and propagated missing test environment configuration values across cross-platform test suites, including Reality Labs frameworks.
+    \item \textbf{On-Call Agent:} Enhanced an alert summarizer agent by resolving prompt completeness errors; collaborated directly with the company-wide on-call platform owners to include this agent in their workflow, significantly improving engineering productivity (w/ \href{https://www.linkedin.com/in/nanwaychen/}{Nanway Chen})
+    \item \textbf{On-Call Operations \& Incident Management:} Completed specialized onboarding (w/ \href{https://www.linkedin.com/in/nanwaychen/}{Nanway Chen}); monitored dashboards, triaged alerts, completed reports and contributed to on-call investigations and reviewing fixes (w/ \href{https://www.linkedin.com/in/fengwan/}{Feng Wan}, \href{https://www.linkedin.com/in/apurvi-saini/}{Apurvi Saini}, \href{https://www.linkedin.com/in/brianwang1217/}{Brian Wang}, etc.); proactively identified and root-caused a latent privacy incident (w/ Emily K. Nguyen, \href{https://www.linkedin.com/in/nanwaychen/}{Nanway Chen}, etc.), and collaborated with relevant tool owners to improve documentation, accelerate time-to-mitigate, and implement guardrails to prevent potential exposure in future outages.
+    \item \textbf{Secured the runner-up position in an internal Hackathon:} Demonstrated high engineering velocity by rapidly fixing a high volume of issues while triaging improvements for the hackathon platform.
+    \item \textbf{Dogfooding \& Virtualization:} Supported on-device dogfooding for unified login flows (w/ \href{https://www.linkedin.com/in/nanwaychen/}{Nanway Chen}) and ramped up on internal virtualization frameworks for testing most scenarios virtually (w/ \href{https://www.linkedin.com/in/fengwan/}{Feng Wan})
+    \item \textbf{Unified Authentication Method Infrastructure:} Led the end-to-end engineering design and implementation of over eight distinct account-recovery eligibility methods; instrumented relevant telemetry validating the safe transitioning of billions of account recovery requests across the Meta ecosystem (w/ Benson Li, \href{https://www.linkedin.com/in/zach-yang-b0813a152/}{Zach Yang}, Emily K. Nguyen, \href{https://www.linkedin.com/in/fengwan/}{Feng Wan}, \href{https://www.linkedin.com/in/y58tao/}{Yuxi Tao}, \href{https://www.linkedin.com/in/wenoz/}{Wenonah Zhang}, etc.)
+    \item \textbf{Observability \& Quota Management:} Audited telemetry sources to resolve persistent capacity issues; optimized sampling rates and created distinct logging partitions for partner teams (w/ \href{https://www.linkedin.com/in/mayankchacko/}{Mayank Chacko})
+    \item \textbf{Privacy-Safe Infrastructure:} Modernized legacy components to use privacy-safe wrappers while onboarding to the unified authentication infrastructure team (w/ Emily K. Nguyen)
+    \item \textbf{Mentorship \& Technical Review:} Provided comprehensive reviews across project specifications, technical design-documents, production code, etc.
+    \item \textbf{Infrastructure Bootcamp:} Dedicated almost a month gaining specialized hands-on training to successfully onboard into the full time \textbf{Infrastructure Engineering} role at Meta (w/ \href{https://www.linkedin.com/in/anupam-b-83223463/}{Anupam Bahl}, Yuxuan Z., \href{https://www.linkedin.com/in/tirth18/}{Tirth Patel},  etc.)
+\resumeItemListEnd
+
+\resumeSubheading
+    {\raisebox{-0.2em}{\Large{\includegraphics[height=1.0em]{MicrosoftLogo.png}}} \large{Microsoft Azure Core}}{Redmond, Washington, USA}
+    {Full-time (supervised by \href{https://www.linkedin.com/in/una-4805421/}{Gaurav Kapila},
+    \href{https://www.linkedin.com/in/chiragg4u/}{Chirag Gupta} \&
+    \href{https://www.linkedin.com/in/thetechpm/}{Jenny Hunter})}{March 2022 — July 2025}
+\resumeItemListStart
+    \item \href{https://learn.microsoft.com/en-us/azure/governance/resource-graph/overview}{\textbf{Azure Resource Graph}}
+    \begin{itemize}[label=\tiny$\circ$, leftmargin=1em, rightmargin=1em, itemsep=1.5mm]
+        \item \textbf{Engineered end-to-end data ingestion components} hosted on the Azure Synapse platform to support dynamic retrieval of partitions within the specified time-windows for mission-critical security datasets (w/ \href{https://www.linkedin.com/in/sanjaiganesh/}{Sanjai Ganesh Jeenagiri}, \href{https://www.linkedin.com/in/minervachen/}{Minerva Chen}, \& \href{https://www.linkedin.com/in/um1900/}{Umair A.})
+        \item \textbf{ETL \& Query Optimization:} Identified and added support for missing configuration values in the dynamically constructed trigger queries for Azure Synapse, and optimized relevant SQL queries to efficiently merge Azure Compute datasets, achieving over 90\% improvements in overall efficiency (w/ \href{https://www.linkedin.com/in/sanjaiganesh/}{Sanjai Ganesh Jeenagiri}, \href{https://www.linkedin.com/in/kevinjasani/}{Kevin Jasani}, \href{https://www.linkedin.com/in/svsivaraman/}{Sivaraman Venkataraman}, \href{https://www.linkedin.com/in/abhinavgupta16/}{Abhinav Gupta}, etc.)
+        \item \textbf{Ingestion Architecture Modernization:} Championed transitioning ingestion workflows from Event Hubs to Azure Service Bus, utilizing its native support for sequential ordering, deduplication windows, dead-letter isolation, etc. drastically improving data consistency across stateful data-plane operations and reducing high-volume production incidents.
+        \item \textbf{Partition-Key Cardinality Improvements:} Identified non-uniformity in the distribution of random subscription GUIDs across existing low-cardinality hashing functions; demonstrated expanding partition-key cardinality substantially improved partition skewness metrics and overall efficiency while reducing production incidents; reviewed custom partition selection implementations (w/ \href{https://www.linkedin.com/in/jfang7/}{Jing Fang})
+        \item \textbf{High-Performance (de)serialization:} Independently root-caused bottlenecks via profiler analysis and championed the stack-wide adoption of System.Text.Json, leveraging its faster, lower-allocation APIs to optimize payload processing at scale (w/ \href{https://www.linkedin.com/in/john-call-4a77b99b/}{John Call})
+        \item \textbf{Buffered Encryption:} Implemented buffered streaming over an existing encryption algorithm to drastically reduce active memory allocations for massive strings, while ensuring identical hash outputs and downstream compatibility (w/ \href{https://www.linkedin.com/in/alanyang1994/}{Alan Yang}, \href{https://www.linkedin.com/in/john-call-4a77b99b/}{John Call}, \& \href{https://www.linkedin.com/in/olha-tkachenko-8b2b28109/}{Olha Tkachenko})
+        \item \textbf{Telemetry \& Partition Observability:} Instrumented granular partition-specific metadata across Event Hub ingestion streams, substantially improving time-to-detect and root-cause analysis for relevant partition-level anomalies (w/ \href{https://www.linkedin.com/in/olha-tkachenko-8b2b28109/}{Olha Tkachenko})
+        \item \textbf{Profiled and optimized services,} identifying and eliminating bottlenecks, achieving nearly 10\% improvements across compute, memory, and network efficiency.
+        \item \textbf{On-Call Operations:} Triaged, mitigated, and root-caused live production incidents during scheduled rotations; executed manual deployment validation procedures to prevent regressions during staged rollouts; actively made multiple enhancements to internal monitors, troubleshooting-guides, etc. \newline (w/ \href{https://www.linkedin.com/in/pradeepbeeram/}{Pradeep Beeram}, \href{https://www.linkedin.com/in/chris-chinshu-shao/}{Chris Shao}, \href{https://www.linkedin.com/in/ydramu/}{Dasaradha Ramu Yalamanchili}, \href{https://www.linkedin.com/in/john-call-4a77b99b/}{John Call}, \href{https://www.linkedin.com/in/olha-tkachenko-8b2b28109/}{Olha Tkachenko}, \href{https://www.linkedin.com/in/pooja-narayanan-sivagaminathan/}{Pooja Narayanan}, \href{https://www.linkedin.com/in/pinwen-su/}{Pinwen Su}, \href{https://www.linkedin.com/in/ben-j-edwards/}{Ben Edwards}, \href{https://www.linkedin.com/in/monica-m-64077aa6/}{Monica Mihailescu}, \href{https://www.linkedin.com/in/nathan-miller-b56630170/}{Nathan Miller}, \href{https://www.linkedin.com/in/alanyang1994/}{Alan Yang}, \href{https://www.linkedin.com/in/youkeshen/}{Youke Shen}, \href{https://www.linkedin.com/in/nicholas-bostwick-a538ba101/}{Nicholas Bostwick},  \href{https://www.linkedin.com/in/sophia-choi/}{Sophia Choi}, \href{https://www.linkedin.com/in/priya-narang-915a8374/}{Priya Narang}, \href{https://www.linkedin.com/in/edgar-zepeda-a2686568/}{Edgar Zepeda}, \href{https://www.linkedin.com/in/dylanhartono/}{Dylan Hartono}, \href{https://www.linkedin.com/in/neelamtikone/}{Neelam Tikone}, 
+        \href{https://www.linkedin.com/in/priyekantaghi/}{Priyekant Aghi}, \href{https://www.linkedin.com/in/anna-yang-b4789323a/}{Anna Yang}, \href{https://www.linkedin.com/in/audrey-zhu-370a26221/}{Audrey Zhu}, \href{https://www.linkedin.com/in/shilpa-sharma-81134678/}{Shilpa Sharma}, \href{https://www.linkedin.com/in/nina-potrebich/}{Nina Potrebich}, \href{https://www.linkedin.com/in/athena-nouhi/}{Athena Nouhi}, \href{https://www.linkedin.com/in/xinyi-cao-95b07114a/}{Xinyi Cao}, \href{https://www.linkedin.com/in/jg2023/}{Liphi Gao}, \href{https://www.linkedin.com/in/venugopall/}{Venugopal Latchupatula}, \href{https://www.linkedin.com/in/mahendra-patel/}{Mahendra Patel}, \href{https://www.linkedin.com/in/harinipandari/}{Harini Pandari}, \href{https://www.linkedin.com/in/zui-tao/}{Zui Tao}, \href{https://www.linkedin.com/in/youngsikyoon/}{Youngsik Yoon}, \href{https://www.linkedin.com/in/alejandro-cardozo-mongelos-930a5619b/}{Alejandro Cardozo-Mongelos}, etc.)
+    \end{itemize}
+    \vspace{1mm}
+    \item {\href{https://learn.microsoft.com/en-us/azure/governance/resource-graph/changes/resource-graph-changes}{\textbf{Azure Resource Change Analysis}}}
+    \begin{itemize}[label=\tiny$\circ$, leftmargin=1em, rightmargin=1em, itemsep=1.5mm]
+    \item \textbf{Streaming Pipeline (1B+ daily notifications) Migration:} Contributed to an approved transitioning design-doc and executed foundational steps to migrate the high-throughput streaming data pipeline for Change Analysis to its dedicated scale unit (w/ \href{https://www.linkedin.com/in/dhu5432/}{Daniel Hu}, \href{https://www.linkedin.com/in/harkirat-singh-59734512/}{Harkirat Singh} \& \href{https://www.linkedin.com/in/abhinavgupta16/}{Abhinav Gupta}) % TODO: Add Sophia
+    \item \textbf{Change Safety Integration:} Guided partner teams on integrating with Change Analysis resources, \href{https://github.com/Azure/azure-rest-api-specs/pull/29325/commits}{authoring and deploying new API version specifications} while reviewing inbound pull requests to ensure cross-stack architectural safety (w/ \href{https://www.linkedin.com/in/bharath-kalidindi-ab20a4107/}{Bharath Kalidindi} \& \href{https://www.linkedin.com/in/ayazali/}{Ayaz Ali})
+    \item \textbf{Front-End General Availability:} Worked on improving \href{https://developer.chrome.com/docs/lighthouse/overview}{Lighthouse performance scores}, deployments and test automation, completing accessibility fixes, etc. (w/ \href{https://www.linkedin.com/in/zhonghua-bao-b84146172/}{Zhonghua Bao}, \href{https://www.linkedin.com/in/hardhik/}{Hardhik Mallipedi}, \href{https://www.linkedin.com/in/camposcarlos06/}{Carlos Campos}, \href{https://www.linkedin.com/in/juliamwang/}{Julia Wang}, \href{https://www.linkedin.com/in/belinda-lei/}{Belinda Lei}, etc.)
+    \item \textbf{Partner Adoption \& Front-End Migration:} Supported around five to ten partner teams in migrating their existing frontends to the new Azure Resource Change Analysis offering; coordinated with relevant stakeholders to gather and triage integration needs, and adoption blockers (w/ \href{https://www.linkedin.com/in/juliamwang/}{Julia Wang}, \href{https://www.linkedin.com/in/ifeokunoren/}{Ife Okunoren}, \href{https://www.linkedin.com/in/belinda-lei/}{Belinda Lei}, \href{https://www.linkedin.com/in/zhonghua-bao-b84146172/}{Zhonghua Bao}, \href{https://www.linkedin.com/in/camposcarlos06/}{Carlos Campos}, etc.)
+    % TODO: Add Triaged gaps in air-gapped cloud deployments, around months old versions of different service dependencies
+    \item \textbf{Privacy Reviews:} Led an end-to-end internal privacy review cycle for Change Analysis, establishing data-handling and retention standards for client metadata (w/ \href{https://www.linkedin.com/in/dharmendra-agrawal-agrdhar/}{Dharmendra Agrawal})
+    \item \textbf{LLM-based API Governance:} Worked on a terminal-based interface for a prompt-engineering prototype (w/ Robin Chapas) to automatically categorize Azure Swagger API properties by security, performance, cost, etc. aimed at helping customers distinguish resource changes by potential impact and prioritize triage based on their specific workloads.
+    \item \textbf{Proxy Resource Change Tracking:} Contributed to the design and deployment of Change Analysis backend services for Azure proxy resources, expanding auditing coverage and closing visibility gaps across nested topologies (w/ \href{https://www.linkedin.com/in/dhu5432/}{Daniel Hu})
+    \item \textbf{Change Actor General Availability}: Designed and presented a comprehensive design doc on a \href{https://techcommunity.microsoft.com/blog/azuregovernanceandmanagementblog/announcing-the-general-availability-of-change-actor/4171801}{new compliance and auditing functionality enabling customers to audit} WHO initiated a change and WHICH client interface (Portal, CLI, SDK, etc.) was used to make these changes; while including additional client metadata to simultaneously meet Azure Compute's requirements; worked on cross-team collaboration, end-to-end implementation, and overall project completion (w/ \href{https://www.linkedin.com/in/amit-dua-2ab50b4/}{Amit Dua}, \href{https://www.linkedin.com/in/virat-satyam-58498320/}{Virat Satyam}, \href{https://www.linkedin.com/in/dhu5432/}{Daniel Hu}, \href{https://www.linkedin.com/in/ianbcarter/}{Ian Carter}, \href{https://www.linkedin.com/in/aydan-yumerefendi-631514/}{Aydan Yumerefendi}, etc.)
+    \item \textbf{Architectural Evolution:} Championed selective caching of internal columns informed by customer query telemetry (w/ \href{https://www.linkedin.com/in/hardhik/}{Hardhik Mallipedi}) to significantly reduce active memory footprint; worked on end-to-end removal of nullable fields, thus improving overall efficiency under strict resource constraints by nearly 10\% (w/ \href{https://www.linkedin.com/in/jaeyoung-yoon-99a59010/}{Jaeyoung Yoon}); championed modern client-side JSON parsing libraries to preserve data integrity during such trivial API/Swagger contract migrations.
+    \item \textbf{Partition Skewness Reduction:} Diagnosed a bug resulting in numerous zero-valued partitions, experimentally demonstrating it was caused by redundant double-partitioning; uncovered incorrect Azure Event Hubs SDK usage and resolved it by leveraging the native pre-partitioned API overload, achieving over 30\% improvements in compute, memory, and network efficiency (w/ \href{https://www.linkedin.com/in/jfang7/}{Jing Fang}) % TODO: Add Robin
+    \item \textbf{Fast-Path Rollout:} Contributed to the design and staged rollout of a fast-path execution flow for Change Analysis, that bypassed reconciliation for the in-order majority and routed only out-of-order messages through the slow path, thus unlocking massive throughput improvements; authored extensive test suites to ensure correctness and efficiency before full rollout (w/ \href{https://www.linkedin.com/in/jaeyoung-yoon-99a59010/}{Jaeyoung Yoon})
+    \item \textbf{Cascaded RBAC Support:} Enabled cascaded role-based access control (RBAC) for Change Analysis resources by allowlisting the relevant columns (w/ \href{https://www.linkedin.com/in/dhu5432/}{Daniel Hu})
+    \item \textbf{Backend General Availability:} Deployed relevant services, dependencies, etc. across US and China Government clouds (w/ Robin Chapas, \href{https://www.linkedin.com/in/pinwen-su/}{Pinwen Su}, etc.), achieving critical compliance milestones directly supporting Azure's enterprise market positioning, well ahead of a Gartner cloud review; collaborated with authorized personnel for sovereign air-gapped cloud deployments (w/ Benjamin Nguyen)
+    \item \textbf{Mentorship \& Technical Review:} Provided comprehensive reviews across project specifications, technical design-documents, production code, etc.
+    \item \textbf{On-Call Operations:} Triaged, mitigated, and root-caused live production incidents during scheduled rotations and actively improved efficiency through multiple enhancements to internal monitors, troubleshooting-guides, etc. (w/ \href{https://www.linkedin.com/in/sanjaiganesh/}{Sanjai Ganesh Jeenagiri}, \href{https://www.linkedin.com/in/abhinavgupta16/}{Abhinav Gupta}, \href{https://www.linkedin.com/in/dhu5432/}{Daniel Hu}, \href{https://www.linkedin.com/in/jaeyoung-yoon-99a59010/}{Jaeyoung Yoon}, Robin Chapas, etc.)
+\end{itemize}
+\resumeItemListEnd
+
+\vspace{-2mm}
+
+\resumeSubheading
+{\Large{\raisebox{-0.2em}{\includegraphics[height=1.0em]{MicrosoftLogo.png}}} \large{Microsoft Azure Global}}{Hyderabad, Telangana, India}
+{Full-time (supervised by \href{https://www.linkedin.com/in/sannonymous-4830a91/}{Subrata Roychoudhuri}, \href{https://www.linkedin.com/in/arun-ramamurthi-8a77b3108/}{Arun Ramamurthi}, \&
+\href{https://www.linkedin.com/in/saumyachandra/}{Saumya Chandra})} {June 2018 — February 2022}
+\resumeItemListStart
+\item \textbf{Microsoft Community Training} — Worked on core development of an Azure-powered learning platform \href{https://www.youtube.com/watch?v=E1WJIQGTzv0}{incubated at Microsoft Research (MSR) India} to train the next billion users; driven by a personal philosophy around education being a foundational mechanism to navigate \href{https://en.wikipedia.org/wiki/Great_Filter}{The Great Filter.}
+\begin{itemize}[label=\tiny$\circ$, leftmargin=0.5em, rightmargin=0.5em, itemsep=1.5mm, topsep=2.0mm]
+\item \textbf{Hyperscale Platform Modernization} (supervised by \href{https://www.linkedin.com/in/sandhya-guntreddy-0301521/}{Sandhya Guntreddy}): End-to-end technical onboarding and platform readiness for massive-scale deployments, \href{https://www.youtube.com/watch?v=DmmCewXlhv4&t=10s}{supporting over 10 million learners} complete over a billion lessons (w/ \href{https://www.linkedin.com/in/garimakamthan/}{Garima Kamthan})
+\begin{itemize}[label=\tiny$\circ$, leftmargin=0.5em, rightmargin=0.5em, itemsep=1.5mm, topsep=1.5mm]
+    \item \textbf{Analytics Architecture Revamp:} Authored and implemented a technical proposal for a pull-based analytics model to resolve recurring data integrity bugs; identified and decoupled synchronous database queries, significantly improving platform performance for learner workflows.
+    \item \textbf{Azure Load Testing \& Terraform:} Identified and merged \href{https://github.com/Azure-Samples/jmeter-aci-terraform/pull/77/changes/BASE..dfb24800cc5a1455b34c6943665ca9e94091b893}{a fix} significantly improving \href{https://learn.microsoft.com/en-us/azure/app-testing/load-testing/overview-what-is-azure-load-testing}{Azure-Load-Testing}'s support in the \href{https://registry.terraform.io/browse/providers}{multi-cloud cohort} supported by \href{https://developer.hashicorp.com/terraform}{Terraform.}
+    \item \textbf{Architectural Leadership:} Championed Azure Front Door backed multi-region deployments for BCDR readiness and rigorous feature specifications to minimize long-term technical debt while balancing rapid iteration requirements (w/ \href{https://www.linkedin.com/in/nidhikothari92/}{Nidhi Kothari})
+    \item \textbf{High-Scale Data Migration:} Architected APIs to successfully execute the migration of 160M+ course-completion records from another major cloud provider to Azure (w/ \href{https://www.linkedin.com/in/nidhikothari92/}{Nidhi Kothari})
+    \item \textbf{Load Testing \& Throughput improvements:} Achieved around \textbf{20x} improvements in across core APIs to support significantly higher baseline throughput requirements and ensure platform stability during traffic spikes; engineered scripts to locally sign JWT tokens to unblock load testing of authentication layers; championed scale-out strategies using SQL Server read replicas and distributed Redis caching (w/ \href{https://www.linkedin.com/in/kinshuksingh/}{Kinshuk Singh})
+    \item \textbf{Performance Profiling:} Analyzed SQL query-execution plans to triage and optimize relevant queries; eliminated redundant network calls and implemented in-memory caching layers to improve performance across core APIs (w/ \href{https://www.linkedin.com/in/kinshuksingh/}{Kinshuk Singh})
+\end{itemize}
+\vspace{1mm}
+\item \textbf{UNICEF Learning Passport} (supervised by \href{https://www.linkedin.com/in/sandhya-guntreddy-0301521/}{Sandhya Guntreddy})
+\begin{itemize}[label=\tiny$\circ$, leftmargin=1em, rightmargin=1em, itemsep=1.5mm, topsep=1.5mm]
+    \item \textbf{Offline Innovation (Hackathon Lead):} Spearheaded a hackathon project (w/ \href{https://www.linkedin.com/in/alok-agrawal-iima/}{Alok Agrawal}) to host the entire cloud service locally on Windows machines. The platform was recognized as one of \href{https://time.com/collection/best-inventions-2021/6112659/unicef-the-learning-passport/}{TIME’s Best Inventions of 2021} for educating children in conflict and refugee zones.
+    \item \textbf{Global Societal Impact:} This offline-first prototype was the key technical catalyst that prompted UNICEF to launch the initiative using Microsoft Community Training for no-connectivity regions, contributing to a high-scale initiative that reached \href{https://www.learningpassport.org/reports/january-june-2024-progress-report}{7.4 million learners across 43 countries} by 2024.
+    \item \textbf{Strategic Architectural Leadership:} Championed and worked on containerization and migration to cross-platform .NET Core; this move was critical for the platform's ability to support diverse hardware ecosystems (w/ \href{https://www.facebook.com/vishal.goyal.374}{Vishal Goyal} \& \href{https://www.linkedin.com/in/sanmoy/}{Sanmoy Ray})
+    \item \textbf{Operational Support \& Edge Strategy:} Worked on Azure IoT Hub integration to support remote management and observability for offline learning devices; assisted in testing data-sync to ensure reliable curriculum delivery in offline settings (w/ \href{https://www.facebook.com/vishal.goyal.374}{Vishal Goyal}, \href{https://www.linkedin.com/in/kinshuksingh/}{Kinshuk Singh}, \& \href{https://www.linkedin.com/in/sanmoy/}{Sanmoy Ray})
+\end{itemize}
+\vspace{1mm}
+\item \textbf{Azure Marketplace Public Preview Launch}
+  \begin{itemize}[label=\tiny$\circ$, leftmargin=1em, rightmargin=1em, itemsep=1.5mm, topsep=1.5mm]
+    \item \textbf{Architectural Leadership:} Championed alignment (w/ \href{https://www.linkedin.com/in/evan-hissey-912b7640/}{Evan Hissey}) with the broader Azure Control Plane strategy around using \href{https://learn.microsoft.com/en-us/azure/lighthouse/overview}{Azure Lighthouse} for cross-tenant management operations, thus accelerating time-to-market for all of Azure Global, while first-party offerings like Azure Managed Applications (w/ \href{https://www.linkedin.com/in/ianhickey/}{Ian Hickey}) were under development.
+    \item \textbf{Azure Portal UX Templates:} Designed and implemented the complete suite of Azure Resource Manager (ARM) UI definitions and portal templates, streamlining initial parameter configuration and onboarding UX for platform customers (w/ \href{https://www.facebook.com/vishal.goyal.374}{Vishal Goyal}, \href{https://www.linkedin.com/in/gary-k-7577154/}{Gary K.} \& \href{https://www.linkedin.com/in/dmkxyz/}{Deepak Kathayat})
+    \item \textbf{Automated Marketplace Deployment:} Engineered robust end-to-end deployment automation workflows to provision and configure all foundational cloud resources, services, and dependencies directly within customer Azure tenants (w/ \href{https://www.facebook.com/vishal.goyal.374}{Vishal Goyal}, \href{https://www.linkedin.com/in/brianjmoore/}{Brian Moore} \& \href{https://www.linkedin.com/in/sukhjeevan-reddy-214883103/}{Sukhjeevan Reddy})
+    \item \textbf{Platform Architecture \& Onboarding:} Ramped up on Azure Managed Applications, and presented the deployment workflow to an Azure Global leadership audience (w/ \href{https://www.facebook.com/vishal.goyal.374}{Vishal Goyal})
+  \end{itemize}
+\vspace{1mm}
+\item \textbf{Swachh Bharat Mission}
+  \begin{itemize}[label=\tiny$\circ$, leftmargin=1em, rightmargin=1em, itemsep=1.5mm, topsep=1.5mm]
+    \item \textbf{National Social Impact:} Contributed to a high-scale social impact project that successfully trained and empowered over \textbf{110,000+ municipal functionaries} across \textbf{4,000+ cities} in India.
+    \item \textbf{Xamarin UI Architecture:} Worked (w/ \href{https://www.facebook.com/venkat.kancheti}{Venkat Kancheti}, Rajeswari Chilakala, etc.) on architecting, and timely implementing a high-impact search-enabled dropdown; thus allowing users to efficiently navigate and select from the thousands of cities where the platform was deployed.
+    \item \textbf{Engineering Leadership:} Directed end-to-end engineering across core web and mobile workstreams, resolving triaged launch blockers into production-ready platform features, securing the official launch of the \href{https://www.youtube.com/watch?v=IFN0Ux7T_qE}{Swachh Bharat Mission eLearning mobile app}.
+    \item \textbf{Cross-Functional Launch Triage:} Collaborated closely with product and program management teams (w/ \href{https://www.linkedin.com/in/abhinavsobti/}{Abhinav Sobti}) to rapidly triage and resolve launch-critical blockers.
+    \item \textbf{Platform Modernization \& Backend Migration:} Worked under the mentorship of \href{https://scholar.google.com/citations?user=64Cgbv4AAAAJ&hl=en&oi=ao}{Aditya Agarwal} transitioning the training infrastructure from Microsoft Research’s (MSR) MEC platform, executing backend migrations while ensuring absolute data integrity.
+  \end{itemize}
+\vspace{1mm}
+\item \textbf{Platform Search Modernization} (w/ \href{https://www.linkedin.com/in/alok-agrawal-iima/}{Alok Agrawal})
+\begin{itemize}[label=\tiny$\circ$, leftmargin=1em, rightmargin=1em, itemsep=1.5mm, topsep=1.5mm]
+    \item \textbf{Voice Search Integration:} Formulated initial architectural proposals for a voice search capability, utilizing Azure Cognitive Service's Speech-to-Text APIs to transcribe spoken queries into text.
+    \item \textbf{Transcript Generation:} Leveraged Azure Media Services to generate transcripts from audio and video content, utilizing them for both subtitles and search-index enrichment.
+    \item \textbf{Unstructured Content Extraction:} Used Azure Cognitive Services to extract and process content from unstructured file formats, including documents, images, audio, and video.
+    \item \textbf{Data Ingestion \& Indexing:} Engineered workflows using Azure Cognitive Search to ingest data residing across SQL and Blob Storage into a custom search index.
+    \item \textbf{Search Relevance \& Retrieval:} Designed and implemented search relevance enhancements using pretrained semantic analyzers (edit distance, synonyms, phonetics, etc.), and a Lucene-based abstraction layer for retrieval.
+    \item \textbf{Deployment Automation \& Cost Optimization:} Engineered deployment automation workflows to provision Azure Cognitive Search and Azure Cognitive Services within customer tenants, via the Azure marketplace offering; Implemented pricing tiers for search performance.
+\end{itemize}
+\vspace{1mm}
+\item \textbf{BeWell Games Team Leadership:} Led the team's participation in Microsoft's company-wide BeWell Games, coordinating daily activity logging through connected devices or manual entries and helped organize volunteering activities, including yoga sessions, to support overall team well-being.
+\vspace{1mm}
+\item \textbf{Azure Front Door Integration \& Performance Optimizations}
+\begin{itemize}[label=\tiny$\circ$, leftmargin=1em, rightmargin=1em, itemsep=1.5mm, topsep=1.5mm]
+    \item \textbf{Mission-Critical BCDR:} Designed and implemented a Load Balancing and Disaster Recovery architecture using \href{https://azure.microsoft.com/en-us/products/frontdoor}{Azure Front Door} — \href{https://www.linkedin.com/blog/engineering/scalability/linkedin-scales-edge-with-azure-front-door}{already benchmarked by LinkedIn}
+    \item \textbf{Application Security:} Configured DDoS protection, WAF policies, etc. via managed rule sets.
+    \item \textbf{Custom Domain Configuration:} Modernized legacy custom domain configuration procedures, streamlining customer onboarding and SSL/TLS certificate management.
+    \item \textbf{Performance Optimization:} Benchmarked and implemented API response compression (Brotli, Gzip, Deflate, etc.) to significantly improve page-load latencies.
+    \item \textbf{Caching Strategy:} Implemented CDN-based caching of static assets and tuned CDN and browser caching configurations (Cache-Control) for relevant APIs.
+    \item \textbf{Large-Scale Migration:} Orchestrated the seamless migration of 100s of customers to the new Azure Front Door endpoints; involved careful cross-functional planning and execution.
+\end{itemize}
+\vspace{1mm}
+\item \textbf{Platform's Identity \& Authentication Infrastructure}
+    \begin{itemize}[label=\tiny$\circ$, leftmargin=1em, rightmargin=1em, itemsep=1.5mm, topsep=1.5mm]
+        \item \textbf{Multi-Region Resilience \& BCDR:} Architected and implemented multi-region IdentityServer deployments behind \href{https://azure.microsoft.com/en-us/products/frontdoor}{Azure Front Door} and configured active-active global load balancing and zero-downtime disaster recovery.
+        \item \textbf{Data Tier Decoupling \& Migration:} Migrated tenant-specific deployment metadata including different configurations and token-signing certificates from SQL Server to globally replicated Azure Cosmos DB to enable low-latency global token verification (w/ \href{https://www.linkedin.com/in/sanmoy/}{Sanmoy Ray})
+        \item \textbf{.NET Core Modernization:} Contributed to migrating the platform's core identity infrastructure including the IdentityServer components to .NET Core, while enabling container-ready execution across cross-platform environments (w/ \href{https://www.facebook.com/vishal.goyal.374}{Vishal Goyal} \& \href{https://www.linkedin.com/in/saloni-chandak-46553454/}{Saloni Chandak})
+        \item \textbf{Auth Provider \& Cost Optimization:} Spearheaded the migration of SMS based code-send provider to dedicated third-party infrastructure; collaborated directly with Telesign and engineered the end-to-end integration, drastically reducing worldwide code-send costs.
+    \end{itemize}
+\vspace{1mm}
+% TODO: Improve
+\item \textbf{Platform Localization}
+\begin{itemize}[label=\tiny$\circ$, leftmargin=1em, rightmargin=1em, itemsep=1.5mm, topsep=1.5mm]
+    \item \textbf{Leadership:} Engineered an extensible localization workflow and integrated with manual translation providers, eventually leading accessibility efforts across the entire platform.
+    \item \textbf{Custom PDF Engine:} Architected a templatized HTML-to-PDF certification feature within strict security and localization constraints; partnered with IronPDF to significantly accelerate time-to-market.
+    \item \textbf{Live Demonstration:} Presented RTL capabilities to a large audience, gracefully utilizing live product errors to demonstrate comprehensive, end-to-end localization coverage.
+    \item \textbf{RTL \& Complex Scripts:} Delivered comprehensive right-to-left (RTL) format support and resolved complex ligature rendering, ensuring accurate typography across the platform.
+  \end{itemize}
+\vspace{1mm}
+\item \textbf{Platform Observability:} Worked on implementing a highly scalable architecture using Event Hubs and Azure Data Explorer (w/ \href{https://www.facebook.com/vishal.goyal.374}{Vishal Goyal}) to aggregate telemetry across  managed deployments. Utilized cross-tenant Application Insights queries and Managed Identities with AMA access to enable diagnostic and analytic dashboards (w/ \href{https://www.linkedin.com/in/deeksha-shravani-02b23b189/}{Deeksha Shravani})
+\vspace{1mm}
+\item \textbf{Android Build \& Test Automation:} Engineered release pipelines to compile hundreds of custom APKs (w/ \href{https://www.linkedin.com/in/sukhjeevan-reddy-214883103/}{Sukhjeevan Reddy}) in parallel; integrated with Microsoft's App Center to orchestrate automated test runs, thus expanding coverage across dozens of devices (w/ \href{https://www.facebook.com/venkat.kancheti}{Venkat Kancheti})
+% TODO: Revisit CSRF, CORS, etc.
+\vspace{1mm}
+\item \textbf{API Test Automation:} Engineered comprehensive functional test suites using Postman, specifically scripting multi-step authentication handshakes, dynamic session token propagation, etc. seamlessly orchestrating headless execution within CI/CD pipelines via Newman.
+\vspace{1mm}
+\item \textbf{Telemetry \& Growth Analytics:} Integrated Application Insights with advanced funneling to track end-to-end learner journeys from landing to completion; configured a Dynamics 365 integration with Azure Marketplace to capture and generate relevant sales leads (w/ \href{https://www.linkedin.com/in/dmkxyz/}{Deepak Kathayat}) 
+\vspace{1mm}
+\item \textbf{Platform Health Probes:} Architected and implemented health-check endpoints instrumenting subsystem diagnostics for core dependencies, including database connectivity, blob storage availability, and certificate expiration telemetry, significantly improving time-to-detect (MTTD) and mitigate (MTTM) outages.
+\vspace{1mm}
+\item \textbf{Platform Versioning \& Upgrades:} Introduced an aggregated platform versioning framework to govern system-wide release cycles; automated deployment-time execution of existing database migration scripts and relevant cross-service dependency updates.
+\item \textbf{Media Processing Reliability:} Resolved critical state-tracking synchronization failures across video encoding workflows by diagnosing, implementing, and rigorously testing background cron-jobs orchestrating with Azure Media Services (w/ \href{https://www.facebook.com/vishal.goyal.374}{Vishal Goyal} \& \href{https://www.linkedin.com/in/anchal-goyal-5096619b/}{Anchal Goyal}).
+\item \textbf{DRM \& Content Protection:} Authored a technical proposal to modernize content protection, championing the use of industry-standard DRM protocols (Widevine, PlayReady, and FairPlay) beyond just AES-128 encryption.
+\item \textbf{High-Throughput Bulk Ingestion:} Architected and built an end-to-end bulk upload system enabling parallel ingestion of multi-format media; significantly reduced administrative onboarding time and super-charged the manual testing experience for everyone.
+\item \textbf{Dependency Graph Optimization:} Identified and eliminated cyclic dependencies across interdependent .NET project references; decoupled shared assemblies and streamlined dependency graphs, reducing overall package-size footprint \textbf{by over 70\%}, drastically improving downstream workflows like build and deployment runtimes and overall developer velocity (w/ \href{https://www.linkedin.com/in/cmayukh/}{Mayukh Chakraborty})
+\item \textbf{Threat Modeling \& Application Security:} Fixed several security vulnerabilities across both web and Android applications, utilizing both external tooling and Microsoft-internal frameworks (w/ \href{https://www.facebook.com/vishal.goyal.374}{Vishal Goyal})
+\item \textbf{Privacy \& Compliance:} Enabled automated compliance tooling checks (w/ \href{https://www.linkedin.com/in/cmayukh/}{Mayukh Chakraborty}) to identify secure and compliant dependencies; ensuring rigorous adherence to global data protection and privacy standards (w/ \href{https://www.facebook.com/vishal.goyal.374}{Vishal Goyal})
+\item \textbf{Deployment \& Test Automation:} Engineered daily automated deployment pipelines across all internal development and test environments; orchestrated the execution of comprehensive test suites post-deployment, significantly accelerating developer velocity and overall testing productivity.
+\item \textbf{Offline Content \& Sync Reliability:} Diagnosed and resolved critical offline content caching and learner progress synchronization issues within the Xamarin mobile application, ensuring reliable curriculum access for users in regions with zero or intermittent connectivity (w/ \href{https://www.linkedin.com/in/kulwinder-kaur-5064817a/}{Kulwinder Kaur})
+\item \textbf{Error Diagnostics \& Triage Automation:} Conducted a comprehensive deep-dive into service and client layer error handling, aggregating telemetry into Application Insights and establishing automated daily alerts prioritizing high-impact regressions.
+\item \textbf{State Persistence \& User Analytics:} Engineered full-stack features for real-time tracking of user progress, including most-recently-viewed-lesson and last-watched-timestamp; involved REST API and database schema updates to record relevant events, and frontend enhancements across web and mobile to resume content appropriately.
+\item \textbf{Platform Notifications Infrastructure}: Implemented client-side Xamarin APIs (w/ \href{https://scholar.google.com/citations?user=sk-qH8wAAAAJ&hl=en&oi=ao}{Rohan Badlani}) before leading the notification subsystem for the entire platform (w/ \href{https://www.linkedin.com/in/amangour/}{Aman Gour}); supported the paginated, pull-based service and evaluated Azure Notification Hubs for real-time push notifications.
+% TODO: Expand and specify projects? PWA, Quizzes, daily code reviews, etc.?
+\item \textbf{Mentorship \& Technical Review:} Provided comprehensive reviews across project specifications, technical design-documents and production code for peers and mentee interns.
+\item \textbf{On-Call Operations:} Triaged, mitigated, and root-caused live production incidents during scheduled rotations and actively improved efficiency through multiple enhancements to internal monitors, troubleshooting-guides, etc. (w/ \href{https://www.linkedin.com/in/skymanaditya1/}{Aditya Agarwal}, \href{https://www.linkedin.com/in/cmayukh/}{Mayukh Chakraborty}, \href{https://www.linkedin.com/in/vidhu-mangal/}{Vidhu Mangal}, \href{https://www.linkedin.com/in/anchal-goyal-5096619b/}{Anchal Goyal}, \href{https://www.linkedin.com/in/saloni-chandak-46553454/}{Saloni Chandak}, \href{https://www.linkedin.com/in/dmkxyz/}{Deepak Kathayat}, \href{https://www.linkedin.com/in/abhinavsobti/}{Abhinav Sobti}, etc.)
+\end{itemize}
+\resumeItemListEnd
+
+\resumeSubheading
+      {\Large{\raisebox{-0.2em}{\includegraphics[height=1.0em]{MicrosoftLogo.png}}} \large{Microsoft Garage Hackathons}}{Hyderabad, TN, India and Redmond, WA, USA}
+      {Engineer}{June 2018 — July 2025}
+\resumeItemListStart
+    \item \textbf{Azure Oracle:} Conceptualized a context-aware recommendation engine leveraging Change Analysis datasets to suggest next-best-actions for Azure cloud workflows (w/ \href{https://www.linkedin.com/in/sanjeevisaac/}{Sanjeev Isaac D})
+    \item \textbf{Kool AI(d) for Gamers:} Fine-tuned pre-trained computer vision models (w/ \href{https://www.linkedin.com/in/shivamtyagi95/}{Shivam Tyagi}) to extract real-time HUD metrics and game states from live Dota-2 streams. The collaborative team effort spanning over a hundred individuals \href{https://www.linkedin.com/posts/avinash-agarwal95_im-happy-to-share-this-kool-ald-for-gamers-activity-7268599791155109888-HSt-?utm_source=social_share_send&utm_medium=member_desktop_web&rcm=ACoAABWJZ_sBE_eXkGyMdtycCf7TVs1e2l0iKmg}{secured 2nd place across the entire company.}
+    \item \textbf{Touchless Kiosk Ordering:} Participated in a project prototyping a computer vision gesture-recognition interface for contactless ordering on self-service kiosks (w/ \href{https://www.linkedin.com/in/vivekbydesign/}{Vivek Shankar}, \href{https://www.linkedin.com/in/kaustabh-kakoty/}{Kaustabh Kakoty}, etc.)
+    \item \textbf{Koev Halev:} Actively contributed at the IDC campus, providing domain expertise in cross-functional design discussions for a holistic project focused on mental and emotional well-being.
+    \item \textbf{Sustainable Cloud Provisioning:} Participated in a project prototyping a solution to explicitly identify and improve visibility of carbon-efficient Azure SKUs.
+    \item \textbf{Web3 Compute Utilization:} Participated in a project proposal to utilize idle Azure compute to support blockchain networks, providing resources to operate cryptographic mining and validation nodes.
+    % TODO: rephrase as decentralized cryptographically secure consensus ledgers, with mutability support for edge cases. Add Wyoming reference for democratic ledgers usecase.
+    \item \textbf{Decentralized Voting Ledger:} Participated in a project championing the use of cryptographic blockchain frameworks to ensure overall integrity in democratic elections.
+    \item \textbf{IoT Home Automation:} Collaborated within a team (w/ \href{https://www.linkedin.com/in/abhishek-raj-b8a493123/}{Abhishek Raj}, \href{https://www.linkedin.com/in/shivamtyagi95/}{Shivam Tyagi}, etc.) to build a Raspberry-Pi powered IoT automation layer to wirelessly control legacy electric switches retrofitted with motorized 3D-printed actuators.
+\resumeItemListEnd
+\resumeSubheading
+    {\Large{\raisebox{-0.2em}{\includegraphics[height=1.0em]{MicrosoftLogo.png}}} \large{Microsoft Code.Fun.Do}}{India}
+    {Engineering Lead and Pizza Logistics Moderator (supervised by \href{https://www.linkedin.com/in/sandeepchadda/}{Sandeep Chadda} \& \href{https://www.linkedin.com/in/vijay-kumar-vavilala-645022161/}{Vijay Vavilala})}{May 2018 — December 2019}
+\resumeItemListStart
+    \item \textbf{Event Moderation \& Algorithmic Track Proposal:} Delivered talks on technical-guidelines, project-submissions, etc; managed ad-hoc troubleshooting and Pizza logistics at BITS Pilani (Hyderabad) and NIT Surathkal; championed supplementing competitive project-based events with structured problem-solving contests (Google Kickstart, Google Code Jam, Meta Hacker Cup, ACM-ICPC, etc.) positioning rigorous algorithmic proficiency as a foundational pillar for engineering talent.
+\resumeItemListEnd
+
+\resumeSubheading
+      {\huge{\raisebox{-0.2em}{\includegraphics[height=1.0em]{IITBHULogo.jpg}}} \large{Indian Institute of Technology (Banaras Hindu University)}}{Varanasi, Uttar Pradesh, India}
+      {Teaching Assistant (supervised by \href{https://scholar.google.com/citations?user=juei41UAAAAJ&hl=en}{Santwana Mukhopadhyay} \& \href{https://scholar.google.com/citations?user=vl9B8rcAAAAJ&hl=en&oi=ao}{Manushi Gupta})}{January 2018 — May 2018}
+\resumeItemListStart
+\item Teaching Assistant for the \textbf{Mathematical Methods} course MA-203, offered by the Department of Mathematical Sciences; evaluated and graded assessments for 500+ undergraduate students.
+\resumeItemListEnd
+
+\resumeSubheading
+      {\Large{\raisebox{-0.2em}{\includegraphics[height=1.0em]{GoldmanSachsLogo.png}}} \large{Goldman Sachs}}
+      {Bengaluru, Karnataka, India}
+      {Part-time Lead (w/ \href{https://www.linkedin.com/in/shivamtyagi95/}{Shivam Tyagi} \& \href{https://www.linkedin.com/in/samiksha-gupta-56046588/}{Samiksha Gupta})}{September 2016 — October 2016}
+\resumeItemListStart
+% TODO: Add story, fix chronology, etc.
+\item \textbf{GS Quantify 2016:} Led a 3-member team to \textbf{a national runners-up position} in Goldman Sachs' flagship interdisciplinary engineering and quantitative contest.
+\item \textbf{Algorithmic Problem Solving:} Served as the primary technical lead and core contributor, formulating and implementing solutions for the advanced algorithms track.
+\item \textbf{Data Science}: Contributed to the data-science track for bond-liquidity-prediction; specifically engineering an impactful feature column, and reviewing model selection and cross-validation strategies.
+\item \textbf{Quantitative Finance:} Co-directed the mathematical and financial modeling track to formulate the final quantitative project deliverables.
+\item \textbf{Executive Presentation:} Earned a fully sponsored invitation to their Bengaluru headquarters (hosted at the prestigious Hilton Embassy) where the team delivered the concluding presentation.
+\resumeItemListEnd
+
+\resumeSubheading
+      {\Large{\raisebox{-0.2em}{\includegraphics[height=1.0em]{MicrosoftLogo.png}}} \large{Microsoft Foundry}}{Hyderabad, Telangana, India}
+      {Software Engineering Internship (supervised by \href{https://www.linkedin.com/in/pankajisgarg/}{Pankaj Garg} \& \href{https://www.linkedin.com/in/saumyachandra/}{Saumya Chandra})}{May 2016 — July 2016}
+\resumeItemListStart
+% TODO: Add story, fix chronology, etc.
+    \item \textbf{Conversational AI:} Engineered chat-bots using the Microsoft Bot Framework, architecting custom templatized conversational flows for form-filling, within a cross-functional team (w/ \href{https://www.linkedin.com/in/abhishekshanthkumar/}{Abhishek Shanthkumar}, \href{https://www.linkedin.com/in/jayasurya-jeyakodi-82753b20/}{Jayasurya Jeyakodi}, \href{https://www.linkedin.com/in/akshitarastogi/}{Akshita Rastogi}, etc.)
+    \item \textbf{Computer Vision:} Processed images using OpenCV to better highlight information, significantly improving downstream OCR engine performance (w/ \href{https://www.linkedin.com/in/veshallc/}{Vishal Chauhan})
+    \item \textbf{Natural Language Processing:} Evaluated experiences built with Microsoft LUIS (w/ \href{https://www.linkedin.com/in/nikitha-gollamudi/}{Nikitha Gollamudi})
+    \item \textbf{Live Technical Demonstration:} Delivered the final product presentation to a large Microsoft Foundry audience, showcasing the conversational flows for form-filling!
+\resumeItemListEnd
+
+\resumeSubheading
+      {\Large{\raisebox{-0.2em}{\includegraphics[height=1.0em]{XeroxLogo.png}}} \large{Xerox Research Centre}}{Bengaluru, Karnataka, India}
+      {Machine Learning Research Internship (supervised by \href{https://scholar.google.com/citations?user=rBqhP-8AAAAJ&hl=en}{Vaibhav Rajan})}{Dec 2015 — Jan 2016}
+\resumeItemListStart
+\item \textbf{Xerox Research Innovation Challenge:} Developed machine learning models to \href{https://www.hackerrank.com/xerox-research-innovation-challenge-2015}{predict mortality risk among intensive care unit (ICU) patients} using their key vitality indicators, earning invitations to and participating in the Xerox Research internship program including a Winter School on Machine Learning, followed by an extended challenge to integrate clinical laboratory data and predict a broader range of medical complications.
+\begin{itemize}[label=\tiny$\circ$, leftmargin=0.5em, rightmargin=0.5em, itemsep=1.5mm, topsep=1.5mm]
+    \item \textbf{Final Standing:} Secured \textbf{3\textsuperscript{rd} place} (online-round) and \textbf{7\textsuperscript{th} place} (onsite-round) in the overall challenge, maintaining a competitive standing against specialized academic and PhD research teams.
+    \item \textbf{Data Pipeline \& Ensemble Modeling:} Preprocessed massive unstructured clinical lab datasets combining them with vitality indicators; subsequently built an ensemble of ML models to predict broader downstream complications (w/ \href{https://www.linkedin.com/in/dushyant-kumar-25033375/}{Dushyant Kumar} \& \href{https://www.linkedin.com/in/sartaj-singh-5ab461a5/}{Sartaj Singh})
+    \item \textbf{Winter School on Machine Learning:} Completed intensive coursework on advanced ML paradigms.
+    \item \textbf{Synthetic Data \& Stream-Processing:} Supplemented patient vitals with synthetic data, transitioning the neural network's training and prediction workflow from a batched-processing architecture to a continuous stream-processing architecture for near-real-time time-series predictions.
+    \item \textbf{Neural-Networks \& Batched-Processing:} Independently implemented and trained a custom neural network model in GNU Octave, processing each patient’s vital signs as a separate batch in reverse-chronological order.
+\end{itemize}
+\resumeItemListEnd
+
+\resumeSubheading
+      {\huge{\raisebox{-0.2em}{\includegraphics[height=1.0em]{IITBHULogo.jpg}}} \large{Indian Institute of Technology (Banaras Hindu University)}}{Varanasi, Uttar Pradesh, India}
+      {Machine Learning Research Internship (supervised by \href{https://scholar.google.com/citations?user=juei41UAAAAJ&hl=en}{Santwana Mukhopadhyay})}{April 2015 — August 2015}
+\resumeItemListStart
+\item \textbf{DIH Project:} Completed a summer research internship funded by the Design and Innovation Hub (DIH) under the Dean of Research and Development (w/ \href{https://www.linkedin.com/in/abhishekbind2013/}{Abhishek Bind} \& \href{https://www.linkedin.com/in/arun-meena-0121a4a1/}{Arun Meena})
+\item \textbf{Predictive Modeling:} Developed statistical benchmarks and predictive machine learning models correlating digital search volume with physical tourist footfall to forecast tourism trends.
+\item \textbf{Data Ingestion \& Preprocessing:} Aggregated historical visitor records from regional tourism board portals, paired with query volume indices extracted from Google Trends.
+\item \textbf{Literature Review \& Formulation:} Surveyed domain literature on time-series forecasting, and search-query analytics to model and forecast regional tourism demand.
+\resumeItemListEnd
+\resumeSubHeadingListEnd
+
+\section{\Large{\textbf{Accomplishments}}}
+\vspace{2mm}
+\resumeItemListStart
+% TODO: Support Time, Location
+\item \textbf{Google Kickstart Round D 2017:} Ranked \textbf{83rd internationally.}
+\item \textbf{Competitive Programming:} Reached Purple on Codeforces and Orange on CodeChef.
+\item \textbf{Codeforces Round \#410 (Div. 2):} Ranked \textbf{15th internationally (2nd in India)}
+\item \textbf{DotA-2 Milestones:} Achieved a \textbf{15-match win streak} on Invoker (one of the highest skill-ceiling heros in the game), a \textbf{13-match win prediction streak}, and secured \textbf{3 Battle Cup championships}.
+\item \textbf{ACM-ICPC 2016:} Qualified for and represented IIT (BHU) Varanasi (w/ \href{https://www.linkedin.com/in/umang-goel-508872b3/}{Umang Goel} \& \href{https://www.linkedin.com/in/hmishra2250/}{Himadri Mishra}) at the Asia-Amritapuri regionals in Mysuru, Karnataka.
+\item \textbf{IndiaHacks 2016:} Secured a \textbf{14th rank} (w/ \href{https://www.linkedin.com/in/sartaj-singh-5ab461a5/}{Sartaj Singh}) against 3,000+ other teams in their data-science track; invited to the on-site finals held at Vivanta by Taj in Bengaluru, Karnataka.
+\item \textbf{ACM-ICPC 2015:} Qualified for and represented IIT (BHU) Varanasi (w/ \href{https://www.linkedin.com/in/aditya-kapoor-75847b83/}{Aditya Kapoor} \& \href{https://www.linkedin.com/in/shivamtyagi95/}{Shivam Tyagi}) at the Asia-Amritapuri regionals in Coimbatore, Tamil Nadu.
+\item \textbf{CodeChef Long Challenge:} Reached a \textbf{national rank of thirty-one} in the overall track, including a \textbf{national rank of nineteen} in the May-2015 Long Challenge.
+\item \textbf{HackerEarth October Sky:} Ranked \textbf{16th} among \textbf{1700 international candidates.}
+\item \textbf{JCECE 2013 (Medicine):} \textbf{State Rank 1} in the Jharkhand Combined Entrance Competitive Examination!
+\item \textbf{JCECE 2013 (Engineering):} \textbf{State Rank 2} in the Jharkhand Combined Entrance Competitive Examination!
+\item \textbf{NEET 2013:} \textbf{All India Rank 6355} among 650k+ candidates in the National Eligibility cum Entrance Test.
+\resumeItemListEnd
+
+\vspace{1mm}
+\section{\Large{\textbf{Projects}}}
+\vspace{2mm}
+% TODO: Refactor common code
+\begin{itemize}[label=$\circ$,leftmargin=0.15in,rightmargin=0.15in,itemsep=1.5mm]
+
+    \item \textbf{Chest X-Ray Diagnostic Classifier} \hfill {\small Jan 2018 — March 2018 | Varanasi, India} 
+    \begin{itemize}[label=\tiny$\circ$, leftmargin=1em, rightmargin=1em, itemsep=1mm, topsep=0.1mm]
+        \item Applied transfer learning with pre-trained convolutional neural network (CNN) models on AWS GPU instances funded by AWS credits to predict complications from chest X-ray images.
+    \end{itemize}
+    
+    \item \textbf{Open Source contributions to \href{https://github.com/aimacode}{AIMACode}} \hfill {\small May 2017 — Aug 2017 | Varanasi, India}
+    \begin{itemize}[label=\tiny$\circ$, leftmargin=1em, rightmargin=1em, itemsep=1mm, topsep=1mm]
+        \item \textbf{\href{https://summerofcode.withgoogle.com/archive/2017/organizations/6119722806411264}{Google Summer of Code 2017 Project}:} Authored an architectural proposal to implement pseudocode for the Probability module (Chapters 13—15) from the 4th Edition of Russell \& Norvig’s canonical textbook \textit{Artificial Intelligence: A Modern Approach.}
+        \item \textbf{Abstractions \& Pseudocode Alignment:} Modernized code in the \href{https://github.com/aimacode/aima-java}{AIMA-Java} repository using Java-8's functional idioms and streams, decoupling helper routines like \href{https://github.com/aimacode/aima-java/pull/275}{goal-state checks and node generation}, ensuring pseudocode alignment across a \href{https://github.com/aimacode/aima-java/pull/309}{broad suite of search strategies.}
+        \item \textbf{Priority Queue Optimizations:} \href{https://github.com/aimacode/aima-java/pull/267}{Formulated an architectural proposal} to eliminate $\mathcal{O}(N)$ linear-time arbitrary node-lookup overhead in priority-queue based search frontiers, achieving $\mathcal{O}(\log N)$ time-complexity using balanced-tree data structures.
+        \item \textbf{Ported Propositional Logic Infrastructure (C\#):} Implemented missing algorithmic foundations in the \href{https://github.com/aimacode/aima-csharp}{AIMA-CSharp} repository, \href{https://github.com/aimacode/aima-csharp/pull/1}{adding core Abstract Syntax Tree (AST) classes} to represent propositional logic, thus improving cross-ecosystem parity with AIMA Java.
+    \end{itemize}
+
+    \item \textbf{Multi-Agent Environment Simulation} \hfill {\small 2017 | Varanasi, India} 
+    \begin{itemize}[label=\tiny$\circ$, leftmargin=1em, rightmargin=1em, itemsep=1mm, topsep=0.1mm]
+        \item Built a simulation of independent RL-Agents coordinating with each other to efficiently collect items distributed in a two-dimensional grid.
+    \end{itemize}
+    
+    \item \textbf{Cryptographic Steganography} \hfill {\small 2017 | Varanasi, India}
+    \begin{itemize}[label=\tiny$\circ$, leftmargin=1em, rightmargin=1em, itemsep=1mm, topsep=0.1mm]
+        \item Implemented a system to securely embed and exchange hidden messages within digital images, enabling applications such as authenticated watermarking and media provenance.
+    \end{itemize}
+    
+    \item \textbf{The Chess Game} \hfill {\small 2012 — 2014 | Dhanbad \& Varanasi, India}
+    \begin{itemize}[label=\tiny$\circ$, leftmargin=1em, rightmargin=1em, itemsep=1mm, topsep=0.1mm]
+        \item \href{https://github.com/manu4rhyme-zz/TheChessGame}{Architected and developed a full-stack chess platform in Java} with live multiplayer lobbies and an interactive chatroom, subsequently extending it with an AI-driven single-player mode utilizing Minimax and Alpha-Beta pruning.
+    \end{itemize}
+
+    \item \textbf{Cartesian Graph Visualizer} \hfill {\small 2012 | Dhanbad, India}
+    \begin{itemize}[label=\tiny$\circ$, leftmargin=1em, rightmargin=1em, itemsep=1mm, topsep=0.1mm]
+        \item Developed a program to plot and better visualize mathematical functions from the senior secondary mathematics curriculum, including trigonometric and exponential functions and conic sections (circles, ellipses, parabolas, hyperbolas, etc.), using point and line primitives for smooth rendering in Java AWT.
+    \end{itemize}
+
+    \item \textbf{2D Physics Game Engine} \hfill {\small 2011 | Dhanbad, India}
+    \begin{itemize}[label=\tiny$\circ$, leftmargin=1em, rightmargin=1em, itemsep=1mm, topsep=0.1mm]
+        \item  Built a 2D rigid-body simulation in Java featuring multi-object collision detection, kinematic interactions, and configurable gravity environments; \href{https://www.youtube.com/watch?v=k_0ovq4Qi6c}{including uniform near-Earth acceleration ($\mathbf{g} \approx -9.8\,\mathrm{m/s^2}\,\hat{\mathbf{j}}$)} and Newtonian inverse-square gravitational fields ($\mathbf{F} = -G \frac{m_1 m_2}{r^2}\hat{\mathbf{r}}$).
+    \end{itemize}
+    
+    \item \textbf{Tic-Tac-Toe} \hfill {\small 2009 — 2010 | Dhanbad, India}
+    \begin{itemize}[label=\tiny$\circ$, leftmargin=1em, rightmargin=1em, itemsep=1mm, topsep=0.1mm]
+        \item Designed and implemented a full-stack multiplayer Tic-Tac-Toe game in Java, subsequently extending it with an AI-driven single-player mode using a simple, efficient, if-else decision tree for predictable gameplay and unbeatable performance on hard difficulty; conceptually extensible to high-level triage workflows with up to as many scenarios as a standard Tic-Tac-Toe game (w/ \href{https://www.linkedin.com/in/gagandeep-bali-19aa1a50/}{Gagandeep Bali}).
+    \end{itemize}
+    
+    \item \textbf{Calendar Day Calculator} \hfill {\small 2009 | Dhanbad, India}
+    \begin{itemize}[label=\tiny$\circ$, leftmargin=1em, rightmargin=1em, itemsep=1mm, topsep=0.1mm]
+        \item Built a Java application to calculate the exact day of the week handling dates across centuries, including algorithmic logic to manage chronological edge cases.
+    \end{itemize}
+
+    \item \textbf{Hardware Tuning \& CPU Overclocking} \hfill {\small 2009 | Dhanbad, India}
+    \begin{itemize}[label=\tiny$\circ$, leftmargin=1em, rightmargin=1em, itemsep=1mm, topsep=0.1mm]
+        \item Successfully \href{https://www.youtube.com/watch?v=HnGi9GVTVXo}{overclocked an Intel Pentium E5200 processor from a base clock of 2.5GHz to 2.8GHz}; involved tuning FSB frequencies, CPU multipliers, and voltage settings via BIOS-level configuration; benchmarked thermal output and system stability under peak loads.
+    \end{itemize}
+\end{itemize}
+
+\section{\Large{\textbf{Skills}}}
+\vspace{2mm}
+\resumeItemListStart
+    \item \textbf{People} — Model, Coach, Care, Ally!    
+    \item \textbf{Leadership} — Accountability, Collaboration, Prioritization, Alignment, Reviews, etc.
+    % TODO: Separate out distributed systems for clarity
+    \item \textbf{Software Engineering} — Data Structures and Algorithms, System Design, API Design, Git, CI/CD, Distributed Systems, Event-Driven Architecture \& Data Pipelines (Billions of Daily Notifications), Authentication and Identity Systems, Testing and Quality Assurance, etc.
+    \item \textbf{Artificial Intelligence} — Reinforcement Learning (Agentic Workflows, Exploration vs Exploitation tradeoffs, Play, etc.), Deep Learning (Neural Networks, CNNs, RNNs, Transfer Learning, etc.), Machine Learning (Mathematical Modeling and Search Heuristics), Data Science (Statistics, Classification, Regression, Principle Component Analysis, etc.), LLM Fundamentals and Applications, etc.
+    \item \textbf{Networking} — TCP/UDP, Load Balancing, Reverse Proxies, CDN, HTTP/HTTPS, DNS, RPC, etc.
+    \item \textbf{Databases \& Storage} — Redis, NoSQL, SQL, OLAP/OLTP, Blob Storage, GFS/HDFS, Blockchain, etc.
+    \item \textbf{Cloud \& Infrastructure} —  IaaC, Microsoft Azure, AWS, Service Fabric, Microservices, Kubernetes, etc.
+    \item \textbf{Site Reliability} — Business Continuity and Disaster Recovery, On-call and Incident Response, etc.
+    \item \textbf{Search \& Retrieval} — Inverted Indexes, Semantic Analyzers, Apache Lucene, Elasticsearch, etc.
+    \item \textbf{Frameworks \& Libraries} — JVM, .NET, TensorFlow, Keras, Pandas, NumPy, Scikit-learn, Caffe, XGBoost, OpenCV, Unity, React.js, ARM, IronPDF, Apache JMeter, Postman, Selenium, Cypress, etc.
+    \item \textbf{Programming Languages} — C++, Java, C\#, Python, TypeScript, PowerShell, Hack/PHP, LaTeX, etc.
+    \item \textbf{Hardware} — Electronics, Gadgets, Device Assembly \& Tuning, Firmware \& Semiconductor Fundamentals.
+    \item \textbf{Human-Computer Interaction (HCI)} — Accessibility (A11y), User Interface \& Experience (UI/UX) Design, Internationalization \& Localization, Typography, Digital Media Processing, Illustrations, etc.
+    \item \textbf{Business} — Growth Mindset, Strategic Roadmapping, Product \& Program Management, Economics, Finance, Optimization Techniques, etc.
+    \item \textbf{Hiring \& Interviews} — Technical Assessments, Competency-Based Evaluations, Candidate Experience, Accommodations, Bias Mitigation, Evidence-Based Feedback, Interview Reports, Hiring Debriefs, etc.
+    \item \textbf{Identity \& Authentication} — OAuth 2.0, OpenID Connect (OIDC), Single Sign-On (SSO), Identity Server, Access \& Refresh Tokens, etc.
+    \item \textbf{Security} — Access Control, Rate Limiting, Data Integrity, Threat-Modeling, CTF-events, etc.
+    \item \textbf{Privacy} — Pseudonymization \& Anonymization, PII, OII, CCPA, GDPR, etc.
+    \item \textbf{Technical Writing} — Documentation, System Design, Incident Post-Mortems, Academic Research, etc.
+    \item \textbf{Natural Languages} — Multilingual in English, Hindi, etc.
+\resumeItemListEnd
+
+\vspace{1mm}
+\section{\Large{\textbf{Education}}}
+\vspace{1mm}
+\resumeSubHeadingListStart
+\resumeSubheading
+    {\large{\raisebox{-0.2em}{\includegraphics[height=1.0em]{CourseraLogo.png}}} \large{Coursera.org}}{Online}
+    {Specializations and Certifications}{April 2018 — Present}
+\resumeItemListStart
+\vspace{-1mm}
+\item \textbf{University of Illinois Urbana-Champaign:} \href{https://www.coursera.org/account/accomplishments/verify/RTST65FU1N7I}{Cloud Computing Concepts, Part 1}
+\item \textbf{Deep Teaching Solutions:} \href{https://www.coursera.org/account/accomplishments/verify/B3OYYBT9ALC0}{Learning How to Learn}
+\item \textbf{DeepLearning.AI:} \href{https://coursera.org/share/46f4e12ebf1c332171be59623a010c6c}{Generative AI For Software Development}
+\item \textbf{The State University of New York:} \href{https://www.coursera.org/account/accomplishments/certificate/6SHRT2KJDUNV}{Blockchain Basics and Smart Contracts}
+\item \textbf{University of Alberta \& Amii:} \href{https://coursera.org/share/d8a69cec04dba03f6a550ce434434e77}{Reinforcement Learning Specialization}
+\begin{itemize}[label=\tiny$\circ$, leftmargin=1em, rightmargin=1em, itemsep=1.0mm, topsep=1.0mm]
+    \item \textbf{Deep RL Lunar Lander:} As part of the capstone project, built an expected sarsa control agent featuring neural network function approximations, an Adam optimizer, experience replay, and a softmax policy to autonomously land a rocket within a demarcated landing zone.
+\end{itemize}
+\item \textbf{DeepLearning.AI:} \href{https://coursera.org/share/2d10ec2a591cda666031851411f4246a}{Deep Learning Specialization}
+\resumeItemListEnd
+\resumeSubheading
+{\huge{\raisebox{-0.2em}{\includegraphics[height=1.0em]{IITBHULogo.jpg}}} \large{Indian Institute of Technology (Banaras Hindu University)}} {Varanasi, Uttar Pradesh, India}
+{Integrated Master's degree (5 years): Mathematics \& Computing}{July 2013 — May 2018}
+\resumeItemListStart
+\vspace{-1mm}
+% TODO: Add Summer of Bitcoin
+\item \textbf{Academic Performance:} Graduated with a Cumulative Grade Point Average (CGPA) of 8.66/10.0
+\item \textbf{Thesis:} Deep Learning based Classification of Handwritten Mathematical Symbols! \newline 
+(supervised by \href{https://scholar.google.com/citations?user=ZVw1nywAAAAJ&hl=en}{Tanmoy Som})
+% TODO: Use existing Thesis submission to expand further later
+\begin{itemize}[label=\tiny$\circ$, leftmargin=1em, rightmargin=1em, itemsep=1.5mm, topsep=1.5mm]
+\item \textbf{Data Augmentation:} Diagnosed class imbalances in the original HASYv2 dataset of 369 symbols, and implemented a rotation augmentation pipeline for underrepresented symbols.
+\item \textbf{CNNs \& Transfer Learning:} Leveraged local NVIDIA GPUs to fine-tune modern convolutional neural network architectures (DenseNet, WideResNet, MobileNet, and NASNet) on the final dataset using transfer learning methodologies.
+\item \textbf{Empirical Results:} Demonstrated that resolving data quality and class distribution imbalances reduced model variance and improved convergence, validating the critical need for both manually curated and synthetic datasets to achieve state-of-the-art accuracies.
+\item \textbf{Final Benchmarks:} Achieved state-of-the-art (SotA) test classification accuracy on the HASYv2 dataset, outperforming existing published baselines at the time.
+\item \textbf{Thesis Defense:} Successfully defended the thesis through a detailed technical presentation covering CNN architectures, transfer-learning methodologies, and the final classification outcomes.
+\end{itemize}
+\item \textbf{Campus Ambassador — Microsoft CODESS:} Partnered with Microsoft to champion inclusion in tech by leading the internal distribution of the CODESS launchpad program for female engineering students.
+\item \textbf{GATE Scholarship:} Secured a national academic scholarship for the final year of the Integrated Master's program recognizing academic performance during the undergraduate years.
+\item \textbf{Technical Seminar \& Curriculum Reform:} Delivered a presentation on Segment Tree fundamentals and championed its inclusion in the advanced data structures curriculum.
+\item \textbf{Problem Setter \& Moderator, Technex—16:}
+\begin{itemize}[label=\tiny$\circ$, leftmargin=1em, rightmargin=1em, itemsep=1.5mm, topsep=1.5mm]
+    \item \textbf{Prayaas:} An \href{https://www.hackerrank.com/prayaas-technex16}{algorithmic programming contest} evaluating problem-solving skills.
+    \item \textbf{Mathletics:} A \href{https://www.hackerrank.com/mathletics-technex16}{mathematical puzzle contest} requiring computational skills.    
+\end{itemize}
+\item \textbf{CodeDef, Udyam—2016:} Ranked 1st in this algorithmic problem solving focused coding contest.
+\item \textbf{Analiticity, Technex—16:} Ranked 2nd in this campus-wide data-science contest.
+\item \textbf{COPS-OPC—2015:} Ranked 1st in this algorithmic problem solving focused coding contest.
+\item \textbf{Microsoft Code.Fun.Do:} Worked on developing a 2D top-down space shooter game using the Unity game engine (w/ \href{https://www.linkedin.com/in/sumit-sahrawat/}{Sumit Sahrawat}, \href{https://www.linkedin.com/in/arun-meena-0121a4a1/}{Arun Meena}, \& \href{https://www.linkedin.com/in/shivamtyagi95/}{Shivam Tyagi})
+\item \textbf{Matheletics, Technex—15:} Ranked 3rd in this \href{https://projecteuler.net/}{Project-Euler} style algorithmic problem solving contest.
+\item \textbf{Rediscovering Darkness:} Stood 2nd in an Astronomy Quiz hosted by the Astronomy Club!
+\item \textbf{Treasure Hunt, KashiYatra—14:} Runner's up across all of Varanasi (w/ \href{https://www.linkedin.com/in/abhishekbind2013/}{Abhishek Bind} \& \href{https://www.linkedin.com/in/arun-meena-0121a4a1/}{Arun Meena})
+\item \textbf{Mod-Ex, Technex—14}: Ranked 2nd for building an \href{https://github.com/manu4rhyme-zz/TheChessGame}{open-source chess game} (w/ \href{https://www.linkedin.com/in/shivamtyagi95/}{Shivam Tyagi})
+\item \textbf{Robo-Soccer, Technex—13:} Runners-up (w/ \href{https://www.linkedin.com/in/rishabh-daal-972a99a4/}{Rishabh Daal}, \href{https://www.linkedin.com/in/sumit-sahrawat/}{Sumit Sahrawat}, \href{https://www.linkedin.com/in/himankairon/}{Himank Airon}, etc.) out of 100+ other teams at the Robotics-Club's event; conceptualized electronic circuit designs for a D-Pad controller to operate an All-Wheel-Drivetrain.
+\item \textbf{Engineering Drawing:} Gained hands-on experience with engineering drawing, including orthographic, isometric, sectional, and dimensioned drawings using traditional drafting instruments.
+\item \textbf{Workshop Practice:} Gained hands-on experience with basic manufacturing processes through workshop exercises including lathe operations, foundry work, etc.
+\item \textbf{Event Organizer \& Moderator}: Competitive tournaments for DotA-2, Civ-5, AoE-2, CoD-4, etc.
+\resumeItemListEnd
+
+\phantomsection\label{sec:fiitjee}
+\resumeSubheading
+{\large{\raisebox{-0.2em}{\includegraphics[height=1.0em]{FIITJEELogo.png}}} \large{Forum for IIT-JEE}} {Dhanbad, Jharkhand, India}
+{Joint Entrance Examination}{April 2011 — June 2013}
+\resumeItemListStart
+    \item \textbf{Stood 1st} in the batch of 2013, among approximately 400 other candidates!
+    \item \textbf{All India Rank 1672} in IIT-JEE (ADVANCED) — 2013, among 150k candidates!
+    \item \textbf{All India Rank 494} in Joint Entrance Examination — 2013, among 1.3 million candidates!
+    \item Drafted into the elite \textbf{FastTrack} batch for top-performing students!
+\resumeItemListEnd
+
+\resumeSubheading
+{\huge{\raisebox{-0.25em}{\includegraphics[height=1.0em]{DelhiPublicSchoolLogo.jpg}}} \large{Delhi Public School}} {Dhanbad, Jharkhand, India}
+{Central Board of Secondary Education}{June 2011 — April 2013}
+\resumeItemListStart
+    \item \textbf{Scored 96.5\%} in the All India Senior School Certificate Examination (AISSCE) — 2013!
+    \item \textbf{Awarded DST INSPIRE Science Scholarship for ranking in the top 1\%} of AISSCE — 2013!
+    \item Recognized in the \textbf{top 0.1\% of AISSCE — 2013 for excellence in Physical Education!}
+    \item Drafted into the \textbf{Aryabhatt} advanced mathematics program; competed in the school-level IMO round.
+    % TODO: Add more projects including vernier calipers, screw gauge, etc.
+    \item \textbf{Experimental Physics Projects:}
+    \begin{itemize}[label=\tiny$\circ$, leftmargin=1em, rightmargin=1em, itemsep=1.5mm, topsep=1mm]
+        \item \textbf{LED Lighting Circuit:} Designed LED lighting circuits using color-coded resistors to regulate current and control LED brightness.
+        \item \textbf{Rectifier:} Conceptualized full-wave AC-to-DC conversion and capacitive output filtering circuit designs.
+    \end{itemize}
+    \item \textbf{Experimental Chemistry:} Gained hands-on experience with volumetric analysis, qualitative salt analysis, surface chemistry, chemical kinetics, thermochemistry, electrochemistry, etc.
+    % TODO: Add more projects maybe
+    \item \textbf{Experimental Biology Projects:}
+    \begin{itemize}[label=\tiny$\circ$, leftmargin=1em, rightmargin=1em, itemsep=1.5mm, topsep=1mm]
+        \item \textbf{Pollen Structure Microscopy:} Prepared transverse tissue sections of floral anthers using safranin stains and glycerine mounts to analyze cellular anatomy and pollen structures.
+        \item \textbf{Pathogen Specimen Anatomy:} Observed preserved slides and specimens of various pathogens to note key anatomical and morphological features along with their symptoms.
+    \end{itemize}
+    \item \textbf{Theory:} Languages, Mathematics, Literature, Physics, Chemistry, Biology, etc.
+    \item \textbf{Practicals:} Biology, Chemistry, Physics.
+\resumeItemListEnd
+
+\resumeSubheading
+{\huge{\raisebox{-0.3em}{\includegraphics[height=1.0em]{DeNobiliSchoolLogo.jpg}}} \large{De Nobili School}} {Sijua, Jharkhand, India}
+{Indian Certificate of Secondary Education}{March 2000 — March 2011}
+\resumeItemListStart
+    \item \textbf{Scored 87.9\%} in the Indian Certificate of Secondary Education — 2011 examination.
+    \item \hyperref[sec:fiitjee]{\textbf{Received 90\%+ in FTRE Scholarship}} in a national-level talent exam among 100k+ candidates!
+    \item \textbf{Science Exhibition Projects:}
+        \begin{itemize}[label=\tiny$\circ$, leftmargin=1em, rightmargin=1em, itemsep=1.5mm, topsep=1mm]
+            \item \textbf{Barometer:} Built a pressure barometer in a team of 2, using a sealed jar, a flexible rubber diaphragm, and a graduated scale to track ambient atmospheric pressure variations.
+            \item \textbf{Water Level Controller:} Built an overflow protection circuit (w/ Abhishek Karan \& \href{https://www.linkedin.com/in/anurag-kishan-62256510a/}{Anurag Kishan}), leveraging salt-water conductivity and exploring other contact-probes for real-time level detection.
+            \item \textbf{Periscope:} Used right-angled glass prisms and a cardboard-box housing (w/ Abhishek Karan \& \href{https://www.linkedin.com/in/anurag-kishan-62256510a/}{Anurag Kishan}), to demonstrate total internal reflection and observe objects over obstacles.
+        \end{itemize}
+    \item \textbf{Art \& Craft Projects:}
+        \begin{itemize}[label=\tiny$\circ$, leftmargin=1em, rightmargin=1em, itemsep=1.5mm, topsep=1mm]
+            \item \textbf{Cruise Ship Model:} Built a scale cruise ship (w/ \href{https://www.facebook.com/sangeeta.jiloka}{Sangeeta Jiloka Agarwal}) using ice-cream sticks, focusing on structural assembly, craft precision, and architectural balance.
+            \item \textbf{Origami Crafts:} Independently crafted geometric modular shapes, complex paper-folding models, and decorative art designs.
+        \end{itemize}
+    \item \textbf{Theory:} Languages, Mathematics, Literature, Physics, Chemistry, Biology, Computers, Environmental Sciences, History, Civics, Geography, etc.
+    \item \textbf{Practicals:} Physical-Training, Speaking, Reading, Writing, Art \& Craft, Computers, Chemistry, Biology, Physics, Topography, etc.
+    \resumeItemListEnd
+\resumeSubHeadingListEnd
+
+\section{\Large\textbf{Pursuits}}
+\vspace{2mm}
+\resumeItemListStart
+    \item \textbf{Metaverse} — Brain Computer Interfaces, Spatial Computing, Augmented and Virtual Reality, etc.
+    \item \textbf{Science} — Medicine, Anatomy, Physics, Chemistry, etc.
+    \item \textbf{Culinary} — Nutrition (Advanced), Foodie (Intermediate), Cooking (Beginner), etc.
+    \item \textbf{Fitness} — Swimming (Beginner), Yoga (Beginner), Gym (Moderate), etc.
+    \item \textbf{Sports} — RTS, FPS, CP, Chess, Badminton, Martial-Arts, etc.
+    \item \textbf{Multiverses} — RPG, Podcasts, Documentaries, \href{https://www.goodreads.com/user/show/58972890-avinash-agarwal}{Books}, Anime, etc.
+    \item \textbf{Music (Listening)} — Rock, Pop, EDM, MeaningWave, LoFi, Rap, etc.
+    \item \textbf{Natural Languages} — Spanish, Mandarin, French, Japanese, Tamil, Punjabi, Marwari, etc.
+    \item \textbf{Comedy} — Wit, Satire, Parody, Irony, Sarcasm, Wordplay, Memes, etc.
+    \item \textbf{Philosophy} — Ontology, Causality, Epistemology, Morality, Ethics, AI-alignment, etc.
+    \item \textbf{Traveling} — Stars, Auroras, Mountains, Beaches, Factories, Universities, Museums, Monuments, etc.
+    \item \textbf{Music (Composition)} — Eartuning, Staff Notation, Lyrics, etc.
+    \item \textbf{Guitar} — Beginner (Electric, Yousician, etc.)
+    % TODO: item \textbf{Divinity} — Love, Discipline, Growth-mindset, Inquiry, Enlightenment!
+\resumeItemListEnd
+\end{document}

@@ -1,0 +1,25 @@
+{
+  "latex-workshop.latex.autoBuild.run": "onSave",
+  "latex-workshop.view.pdf.viewer": "tab",
+  "latex-workshop.synctex.afterBuild.enabled": true,
+  "latex-workshop.latex.recipe.default": "first",
+  "latex-workshop.latex.tools": [
+    {
+      "name": "tectonic-local",
+      "command": "C:/Users/manu3/OneDrive/Documents/Programming/Avinash_Agarwal_CV_Private/.tools/tectonic/tectonic.exe",
+      "args": [
+        "--synctex",
+        "--keep-logs",
+        "-Z", "search-path=%DIR%/.tools/tectonic/fontawesome6/tex",
+        "-Z", "search-path=%DIR%/.tools/tectonic/fontawesome6/opentype",
+        "%DOC_EXT%"
+      ]
+    }
+  ],
+  "latex-workshop.latex.recipes": [
+    {
+      "name": "Compile CV with Tectonic",
+      "tools": ["tectonic-local"]
+    }
+  ]
+}
