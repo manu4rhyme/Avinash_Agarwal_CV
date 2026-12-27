@@ -6,7 +6,7 @@
   "latex-workshop.latex.tools": [
     {
       "name": "tectonic-local",
-      "command": "C:/Users/manu3/OneDrive/Documents/Programming/Avinash_Agarwal_CV_Private/.tools/tectonic/tectonic.exe",
+      "command": "C:/Users/manu3/OneDrive/Documents/Programming/Avinash_Agarwal_CV/.tools/tectonic/tectonic.exe",
       "args": [
         "--synctex",
         "--keep-logs",
