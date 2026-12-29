@@ -8,7 +8,6 @@
   
 ## Add robots.txt
 
-## Agnostify the build
-  1. Maybe start with .gitignore .vscode folder
+## Setup CI/CD
 
-## Use better SHA (when GitHub supports it without deleting repository)
+## Improve commit signing security (maybe when GitHub supports it without deleting repository)
